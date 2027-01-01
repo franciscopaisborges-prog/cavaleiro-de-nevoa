@@ -1,0 +1,23 @@
+{
+ "nome": "Instalar-Cavaleiro-de-Nevoa.exe",
+ "bytes": 175418140,
+ "sha256": "f7bc792044b886933a6fdd1da8ee698e05e346f509d49fec39734bfbd6e1a61a",
+ "partes": [
+  {
+   "f": "instalador.01",
+   "b": 45000000
+  },
+  {
+   "f": "instalador.02",
+   "b": 45000000
+  },
+  {
+   "f": "instalador.03",
+   "b": 45000000
+  },
+  {
+   "f": "instalador.04",
+   "b": 40418140
+  }
+ ]
+}

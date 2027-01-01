@@ -1,1 +1,104 @@
-<!doctype html><html lang="pt-PT"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>O Cavaleiro de Névoa</title><body style="background:#dfe6ea;color:#1b2740;font:1.4rem/1.5 Georgia,serif;display:grid;place-items:center;min-height:90vh"><p>Abre à meia-noite.</p></body></html>
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>O Cavaleiro de Névoa</title>
+<meta name="description" content="És o fantasma de um cavaleiro em 1360. 710 terras do mundo inteiro, uma carroça e tempo de sobra. Jogo gratuito para Windows.">
+<meta property="og:title" content="O Cavaleiro de Névoa">
+<meta property="og:description" content="És o fantasma de um cavaleiro em 1360. 710 terras do mundo inteiro e uma carroça. Jogo gratuito para Windows.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://franciscopaisborges-prog.github.io/cavaleiro-de-nevoa/">
+<meta property="og:image" content="https://franciscopaisborges-prog.github.io/cavaleiro-de-nevoa/img/partilha.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#dfe6ea">
+<link rel="icon" href="img/icone.png">
+<link rel="preload" href="letras/grenze-gotisch-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="abertura">
+  <video class="abertura-video" poster="img/abertura.webp" muted loop playsinline autoplay aria-hidden="true" tabindex="-1"><source src="video/abertura.mp4" type="video/mp4"></video>
+  <div class="abertura-nevoa" aria-hidden="true"></div>
+  <div class="abertura-texto">
+    <h1>O Cavaleiro de Névoa</h1>
+    <p>És o fantasma de um cavaleiro em 1360. Tens uma carroça, um cavalo e o mundo inteiro por estrada, caravana e barco.</p>
+    <div class="baixar">
+      <button class="botao" type="button" data-baixar><span data-rotulo>Baixar para Windows</span></button>
+      <p class="nota" data-nota aria-live="polite">Gratuito, em português. Windows 10 ou 11.</p>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="filme" aria-labelledby="t-filme">
+    <h2 id="t-filme">Seis minutos de viagem</h2>
+    <video controls preload="none" playsinline poster="img/filme.webp"><source src="video/filme.mp4" type="video/mp4">O teu navegador não consegue mostrar o filme.</video>
+    <p>Tudo o que se vê foi gravado dentro do jogo.</p>
+  </section>
+
+  <section class="mapa" aria-labelledby="t-mapa">
+    <div class="mapa-topo">
+      <h2 id="t-mapa">Para onde vais?</h2>
+      <p>No jogo clicas numa terra e o cavaleiro vai sozinho, às chapadas no cavalo. Experimenta aqui: partes de Coimbra. As 177 terras com anel azul têm uma lenda para ouvir.</p>
+      <form class="procura" role="search">
+        <label for="procura">Procura uma terra, com o nome de 1360 ou o de hoje</label>
+        <div><input id="procura" type="search" list="terras" autocomplete="off" placeholder="Istambul"><datalist id="terras"></datalist><button type="submit">Ir</button></div>
+      </form>
+    </div>
+    <div class="mapa-caixa">
+      <canvas id="mapa" tabindex="0" role="application" aria-label="Mapa do mundo de 1360. Setas para mover, mais e menos para aproximar. Também podes usar a procura."></canvas>
+      <div class="mapa-botoes"><button type="button" data-z="1" aria-label="Aproximar">+</button><button type="button" data-z="-1" aria-label="Afastar">−</button></div>
+      <div class="mapa-ficha" id="ficha" aria-live="polite" hidden></div>
+    </div>
+    <p class="mapa-atlas"><a href="baixar/Atlas-do-mundo-de-1360.pdf" download>Baixar o atlas de 1360</a> São sete folhas em PDF (17 MB), com as 710 terras, para ver no ecrã ou imprimir até A2.</p>
+  </section>
+
+  <section class="fazer" aria-labelledby="t-fazer">
+    <h2 id="t-fazer">O que faz um fantasma</h2>
+    <figure class="f1"><img src="img/porta.webp" width="1280" height="720" loading="lazy" alt="Uma velha à porta de casa em Coimbra, a contar a sua história."><figcaption><strong>Bate às portas.</strong> Só Coimbra tem 541 casas, e cada uma tem alguém com uma história para contar. Pelo mundo fora, há 177 lendas à espera nas praças.</figcaption></figure>
+    <figure class="f2"><img src="img/grito.webp" width="1280" height="720" loading="lazy" alt="O cavaleiro na praça e um homem caído no chão com o susto."><figcaption><strong>Assombra a praça.</strong> Um grito e meia feira vai ao chão.</figcaption></figure>
+    <figure class="f3"><img src="img/barro.webp" width="1280" height="720" loading="lazy" alt="Mãos de névoa a moldar um pote na roda de oleiro."><figcaption><strong>Trabalha.</strong> O barro cede debaixo dos dedos e o ferro em brasa amassa a cada martelada.</figcaption></figure>
+    <figure class="f4"><img src="img/chapada.webp" width="1280" height="720" loading="lazy" alt="O cavaleiro na carroça, a dar uma chapada na garupa do cavalo."><figcaption><strong>Faz-te à estrada.</strong> A carroça tem peso, a carga abana e o Névoa só anda à chapada.</figcaption></figure>
+    <figure class="f5"><img src="img/skide.webp" width="1280" height="720" loading="lazy" alt="O cavaleiro em Skidegate, entre casas de madeira e postes esculpidos."><figcaption><strong>Chega longe.</strong> De Lisboa a Quioto, de Tombuctu a Skidegate, cada terra tem as suas casas, os seus ofícios e a sua gente.</figcaption></figure>
+  </section>
+
+  <section class="instalar" aria-labelledby="t-instalar">
+    <div class="instalar-dentro">
+      <div>
+        <h2 id="t-instalar">Pôr a andar</h2>
+        <ol>
+          <li><strong>Baixa o instalador.</strong> <span data-peso>São cerca de 170 MB.</span></li>
+          <li><strong>Abre-o.</strong> Como o jogo não tem assinatura paga, o Windows pode mostrar um aviso azul. Carrega em "Mais informações" e depois em "Executar mesmo assim".</li>
+          <li><strong>Escolhe a pasta e carrega em Instalar.</strong> Não pede palavra-passe de administrador. Ocupa cerca de 560 MB.</li>
+        </ol>
+        <div class="baixar">
+          <button class="botao claro" type="button" data-baixar><span data-rotulo>Baixar para Windows</span></button>
+          <p class="nota" data-nota aria-live="polite"></p>
+        </div>
+        <details><summary>Confirmar que o ficheiro está inteiro</summary><p>SHA-256 do instalador:</p><code data-soma></code></details>
+      </div>
+      <div>
+        <h3>Teclas</h3>
+        <dl>
+          <div><dt>WASD e rato</dt><dd>andar e olhar</dd></div>
+          <div><dt>E</dt><dd>falar, bater à porta, entrar</dd></div>
+          <div><dt>Q</dt><dd>grito</dd></div>
+          <div><dt>I</dt><dd>mapa do mundo</dd></div>
+          <div><dt>K e H</dt><dd>carroça e cavalo</dd></div>
+          <div><dt>N</dt><dd>dormir até à terra seguinte</dd></div>
+          <div><dt>O</dt><dd>desligar as sombras, se correr devagar</dd></div>
+          <div><dt>Esc</dt><dd>ajuda</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>As posições no mapa são reais. As fronteiras, as plantas das cidades e as histórias são inspiradas em 1360 e não são levantamentos exatos.</p>
+  <p>Feito com Panda3D, Bullet, Python e NumPy. Modelos humanos MakeHuman (CC0). Linha de costa GSHHG (LGPL). Relevo de Coimbra EU-DEM, com dados Copernicus da União Europeia. Letras Grenze Gotisch, Alegreya Sans e Crimson Text (OFL).</p>
+</footer>
+<script src="jogo.js" defer></script>
+</body>
+</html>

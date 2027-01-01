@@ -1,0 +1,105 @@
+@font-face{font-family:"Grenze Gotisch";src:url(letras/grenze-gotisch-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Grenze Gotisch";src:url(letras/grenze-gotisch-latin-ext-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0100-02FF,U+1E00-1EFF}
+@font-face{font-family:"Alegreya Sans";src:url(letras/alegreya-sans-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Alegreya Sans";src:url(letras/alegreya-sans-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Alegreya Sans";src:url(letras/alegreya-sans-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Alegreya Sans";src:url(letras/alegreya-sans-latin-ext-400-normal.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0100-02FF,U+1E00-1EFF}
+@font-face{font-family:"Alegreya Sans";src:url(letras/alegreya-sans-latin-ext-700-normal.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+0100-02FF,U+1E00-1EFF}
+:root{--nevoa:#dfe6ea;--tinta:#1b2740;--noite:#1b2740;--aco:#5c7486;--mar:#c2c8b4;--telha:#a8392a;--margem:clamp(1.25rem,5vw,5rem)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--nevoa);color:var(--tinta);font:400 1.1875rem/1.5 "Alegreya Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:"Grenze Gotisch","Alegreya Sans",serif;font-weight:600;line-height:.95;margin:0;text-wrap:balance}
+h2{font-size:clamp(2.6rem,5.4vw,4.75rem)}
+h3{font-size:1.9rem}
+p{margin:0;text-wrap:pretty}
+img,video{display:block;max-width:100%}
+a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:.08em}
+:focus-visible{outline:3px solid var(--telha);outline-offset:3px}
+
+/* abertura */
+.abertura{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden}
+.abertura-video{position:absolute;inset:0;width:100%;height:calc(100% - 6rem);object-fit:cover;object-position:50% 40%}
+.abertura-nevoa{position:absolute;inset:0;background:
+  radial-gradient(60% 34% at 12% 78%,#dfe6eaf2,#dfe6ea00 100%),
+  radial-gradient(48% 26% at 62% 86%,#dfe6eae6,#dfe6ea00 100%),
+  radial-gradient(40% 20% at 92% 74%,#dfe6eab3,#dfe6ea00 100%),
+  linear-gradient(to top,var(--nevoa) 0 16%,#dfe6eae0 34%,#dfe6ea66 52%,#dfe6ea00 70%)}
+.abertura-texto{position:relative;padding:0 var(--margem) clamp(2rem,6vh,4rem);width:100%}
+h1{font-size:clamp(3.6rem,11.2vw,10.5rem);font-weight:700;line-height:.82;letter-spacing:-.012em;margin-left:-.03em}
+.abertura-texto>p{max-width:34em;margin:1.4rem 0 1.5rem;font-size:1.3125rem;line-height:1.4;font-weight:500}
+.baixar{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem 1.25rem}
+.botao{position:relative;overflow:hidden;min-width:16.5rem;padding:.95rem 1.6rem 1rem;border:0;border-radius:3px;background:var(--tinta);color:#fff;font:700 1.1875rem/1.2 "Alegreya Sans",sans-serif;cursor:pointer;font-variant-numeric:tabular-nums}
+.botao span{position:relative}
+.botao::before{content:"";position:absolute;inset:0;background:var(--telha);transform-origin:0 50%;transform:scaleX(var(--feito,0))}
+.botao:hover{background:#2a3b5e}
+.botao[aria-busy=true]{cursor:progress}
+.botao.claro{background:var(--nevoa);color:var(--tinta)}
+.botao.claro:hover{background:#fff}
+.botao.claro[aria-busy=true]{color:#fff;background:#3a4c70}
+.nota{font-size:1.0625rem;max-width:30em}
+
+/* filme */
+.filme{padding:clamp(4rem,10vw,8rem) var(--margem) 0;display:grid;gap:1.5rem}
+.filme video{width:100%;aspect-ratio:16/9;background:var(--noite)}
+
+/* mapa */
+.mapa{padding-top:clamp(5rem,11vw,9rem)}
+.mapa-topo{padding:0 var(--margem) 2rem;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,24rem);gap:1rem 3rem;align-items:end}
+.mapa-topo>p{grid-column:1;max-width:36em}
+.procura{grid-column:2;grid-row:1/3}
+.procura label{display:block;font-size:1rem;margin-bottom:.4rem}
+.procura div{display:flex}
+.procura input{flex:1;min-width:0;padding:.7rem .8rem;border:1.5px solid var(--tinta);border-right:0;border-radius:3px 0 0 3px;background:#fff;color:var(--tinta);font:inherit}
+.procura button{padding:.7rem 1.3rem;border:0;border-radius:0 3px 3px 0;background:var(--tinta);color:#fff;font:700 1.125rem "Alegreya Sans",sans-serif;cursor:pointer}
+.mapa-caixa{position:relative;height:min(84vh,50rem);min-height:26rem;background:var(--mar);overflow:hidden}
+#mapa{width:100%;height:100%;display:block;cursor:grab;touch-action:pan-y}
+#mapa.ativo{touch-action:none}
+#mapa:active{cursor:grabbing}
+#mapa:focus-visible{outline-offset:-4px}
+.mapa-botoes{position:absolute;right:var(--margem);bottom:1.5rem;display:grid;gap:2px}
+.mapa-botoes button{width:2.9rem;height:2.9rem;border:0;background:var(--tinta);color:#fff;font:500 1.6rem/1 "Alegreya Sans",sans-serif;cursor:pointer}
+.mapa-ficha{position:absolute;left:var(--margem);bottom:1.5rem;width:min(25rem,calc(100% - 2*var(--margem) - 4rem));padding:1.3rem 1.5rem 1.4rem;background:var(--nevoa);max-height:calc(100% - 3rem);overflow:auto}
+.mapa-ficha h3{font-size:2.3rem}
+.mapa-ficha p{margin-top:.5rem;font-size:1.0625rem;line-height:1.42}
+.mapa-ficha details{margin-top:.8rem;font-size:1.0625rem}.mapa-ficha summary{font-weight:700}
+.mapa-ficha .viagem{margin-top:.8rem;font-weight:700}
+.mapa-atlas{padding:1.5rem var(--margem) 0;max-width:62rem}
+.mapa-atlas a{font-weight:700;margin-right:.35rem}
+
+/* fazer */
+.fazer{padding:clamp(5rem,11vw,9rem) var(--margem);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(2rem,4vw,3.5rem) clamp(1rem,2.4vw,2rem)}
+.fazer h2{grid-column:1/-1}
+.fazer figure{margin:0}
+.fazer img{width:100%;height:auto}
+.fazer figcaption{margin-top:.75rem;max-width:34em}
+.f1{grid-column:1/9}.f2{grid-column:9/13;align-self:end}.f3{grid-column:1/6}.f4{grid-column:6/13}.f5{grid-column:3/13}
+.f2 img,.f3 img{aspect-ratio:1;object-fit:cover}
+.f2 img{object-position:26% 50%}
+
+/* instalar */
+.instalar{background:var(--noite);color:#e6ecef;padding:clamp(4rem,9vw,7rem) var(--margem)}
+.instalar-dentro{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:3rem clamp(2rem,7vw,7rem)}
+.instalar ol{margin:2rem 0 2.2rem;padding:0 0 0 1.4em;max-width:36em}
+.instalar li{margin-bottom:.9rem;padding-left:.3em}
+.instalar li::marker{font-family:"Grenze Gotisch",serif;font-size:1.35em}
+.instalar dl{margin:1.4rem 0 0}
+.instalar dl div{display:grid;grid-template-columns:9.5rem 1fr;gap:1rem;padding:.5rem 0;border-top:1px solid #ffffff2b}
+.instalar dt{font-weight:700;word-spacing:.15em}.instalar dd{margin:0}
+details{margin-top:1.6rem;font-size:1.0625rem}summary{cursor:pointer}
+code{display:block;margin-top:.3rem;font:.875rem/1.5 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+footer{background:var(--noite);color:#c3ced6;padding:0 var(--margem) 3.5rem;font-size:1rem;display:grid;gap:.7rem}
+footer p{max-width:62em}
+
+@media (max-width:760px){
+  .mapa-topo,.instalar-dentro{grid-template-columns:minmax(0,1fr)}
+  .procura{grid-column:1;grid-row:auto;margin-top:.5rem}
+  .f1,.f2,.f3,.f4,.f5{grid-column:1/-1}
+  .f2 img,.f3 img{aspect-ratio:16/10}
+  .abertura-texto>p{font-size:1.1875rem}
+  .botao{width:100%}
+  .mapa-ficha{left:0;right:0;bottom:0;width:auto;max-height:46%;padding:1rem 1.25rem}
+  .mapa-ficha h3{font-size:1.9rem}
+  .mapa-botoes{bottom:auto;top:1rem;right:1rem}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
